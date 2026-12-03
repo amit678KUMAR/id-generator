@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Create, preview, and download professional student or employee ID cards." />
+  <title>Amit ID Studio | Professional ID Card Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Amit ID Studio home">
+      <span class="brand-mark">AI</span>
+      <span><strong>AMIT ID</strong><small>STUDIO</small></span>
+    </a>
+    <div class="topbar-right"><span class="status-dot"></span> PRIVATE · PROCESSED IN YOUR BROWSER</div>
+  </header>
+
+  <main id="top" class="app-shell">
+    <section class="intro">
+      <div class="eyebrow">DESIGN YOUR CREDENTIAL</div>
+      <h1>Every identity, <em>beautifully official.</em></h1>
+      <p>Create a polished student or employee ID card. Add your details, preview both sides, then export or print.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="editor panel" aria-label="ID card details form">
+        <div class="panel-heading">
+          <div><span class="step">01 / DETAILS</span><h2>Card information</h2></div>
+          <span class="required-note">* Required</span>
+        </div>
+
+        <form id="cardForm">
+          <div class="field-grid two">
+            <label class="field"><span>Card category</span>
+              <select id="cardType"><option value="STUDENT IDENTITY CARD">Student ID</option><option value="EMPLOYEE IDENTITY CARD">Employee ID</option></select>
+            </label>
+            <label class="field"><span>Full name <b>*</b></span><input id="fullName" maxlength="34" value="Amit Kumar Gupta" required placeholder="Enter full name"></label>
+          </div>
+          <div class="field-grid two">
+            <label class="field"><span>Unique ID <b>*</b></span><input id="personId" maxlength="22" value="2026001" required placeholder="e.g. 2026001"></label>
+            <label class="field"><span>Department / Course</span><input id="department" maxlength="30" value="Computer Science" placeholder="Department or course"></label>
+          </div>
+          <label class="field"><span>Institution / Company <b>*</b></span><input id="organization" maxlength="42" value="SR GROUP OF INSTITUTIONS" required placeholder="Organization name"></label>
+          <div class="field-grid two">
+            <label class="field"><span>Blood group</span><select id="bloodGroup"><option>Not specified</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+            <label class="field"><span>Phone number</span><input id="phone" type="tel" maxlength="18" placeholder="+91 00000 00000"></label>
+          </div>
+          <label class="field"><span>Email address</span><input id="email" type="email" maxlength="48" placeholder="name@example.com"></label>
+          <div class="field-grid two">
+            <label class="field"><span>Valid from</span><input id="validFrom" type="date"></label>
+            <label class="field"><span>Valid until</span><input id="validUntil" type="date"></label>
+          </div>
+
+          <div class="upload-block">
+            <div class="upload-copy"><span class="upload-icon">↥</span><span><strong>Profile photograph</strong><small>JPG or PNG · square photo recommended</small></span></div>
+            <label class="upload-button" for="photoInput">Choose photo</label>
+            <input id="photoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="button button-quiet" id="resetBtn">Reset form</button>
+            <span class="autosave-note">LIVE PREVIEW ENABLED</span>
+          </div>
+        </form>
+      </section>
+
+      <section class="preview-column" aria-label="Live ID card preview">
+        <div class="preview-head">
+          <div><span class="step">02 / PREVIEW</span><h2>Your ID card</h2></div>
+          <div class="side-switch" role="group" aria-label="Choose card side">
+            <button class="side-tab active" type="button" data-side="front">Front</button>
+            <button class="side-tab" type="button" data-side="back">Back</button>
+          </div>
+        </div>
+
+        <div class="card-stage">
+          <div id="idCardFront" class="id-card card-front">
+            <div class="card-topline"><span class="mini-emblem">AI</span><span class="card-category" id="frontCategory">STUDENT IDENTITY CARD</span></div>
+            <div class="front-body">
+              <div class="photo-frame"><img id="cardPhoto" alt="Profile photograph" src=""></div>
+              <div class="identity-copy">
+                <div class="micro-label">IDENTITY HOLDER</div>
+                <h3 id="cardName">AMIT KUMAR GUPTA</h3>
+                <p id="cardDepartment">Computer Science</p>
+                <div class="id-line"><span>ID NUMBER</span><strong id="cardId">2026001</strong></div>
+              </div>
+            </div>
+            <div class="card-footer"><div><span>INSTITUTION</span><strong id="cardOrg">SR GROUP OF INSTITUTIONS</strong></div><div class="valid-chip">VALID ID</div></div>
+            <div class="card-accent"></div>
+          </div>
+
+          <div id="idCardBack" class="id-card card-back hidden" aria-hidden="true">
+            <div class="back-header"><span class="mini-emblem light">AI</span><div><span class="micro-label">AMIT ID STUDIO</span><strong id="backOrg">SR GROUP OF INSTITUTIONS</strong></div></div>
+            <div class="back-content">
+              <div class="back-details">
+                <div class="back-row"><span>PHONE</span><strong id="backPhone">Not provided</strong></div>
+                <div class="back-row"><span>EMAIL</span><strong id="backEmail">Not provided</strong></div>
+                <div class="back-row"><span>BLOOD GROUP</span><strong id="backBlood">Not specified</strong></div>
+                <div class="back-row"><span>VALIDITY</span><strong id="backValidity">Not specified</strong></div>
+              </div>
+              <div class="qr-wrap"><div id="qrcode" aria-label="QR code containing ID details"></div><span>SCAN TO VERIFY</span></div>
+            </div>
+            <div class="back-note">If found, please return this card to the issuing institution.</div>
+            <div class="back-bottom">PROPERTY OF <strong id="backOrgShort">THE INSTITUTION</strong></div>
+          </div>
+        </div>
+
+        <div class="preview-caption"><span class="caption-dot"></span><span id="previewCaption">FRONT SIDE ·  CR80 FORMAT</span><span class="dimensions">85.6 × 54 mm</span></div>
+        <div class="export-panel">
+          <div class="export-heading"><span class="step">03 / EXPORT</span><span>Ready when you are</span></div>
+          <div class="export-buttons">
+            <button class="button button-primary" type="button" id="downloadBtn"><span>↓</span> Download PNG</button>
+            <button class="button button-secondary" type="button" id="printBtn"><span>↗</span> Print card</button>
+          </div>
+          <p class="export-hint">Switch between front and back to download either side. Print opens a two-sided sheet.</p>
+        </div>
+      </section>
+    </div>
+    <footer class="footer"><span>AMIT ID STUDIO <span class="footer-sep">/</span> PROFESSIONAL CREDENTIAL DESIGNER</span><span>DESIGNED BY AMIT KUMAR GUPTA · DATA STAYS ON THIS DEVICE</span></footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
